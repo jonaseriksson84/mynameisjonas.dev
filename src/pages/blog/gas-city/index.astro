@@ -1,6 +1,7 @@
 ---
 import TerminalLayout from '../../../layouts/TerminalLayout.astro';
 import Cover from '../../../components/Cover.astro';
+import GasCityOutdatedNotice from '../../../components/GasCityOutdatedNotice.astro';
 import { getSeries } from '../../../lib/series';
 
 const series = await getSeries('gas-city');
@@ -27,6 +28,8 @@ const firstPart = series.parts[0];
         {firstPart.data.tags.map((tag) => <span>#{tag}</span>)}
       </p>
     </header>
+
+    <GasCityOutdatedNotice />
 
     {series.cover && <Cover src={series.cover} alt={series.title} kind="hero" class="series-cover" />}
 

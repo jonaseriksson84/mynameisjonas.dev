@@ -3,6 +3,7 @@ import TerminalLayout from '../../layouts/TerminalLayout.astro';
 import Cover from '../../components/Cover.astro';
 import SeriesNav from '../../components/SeriesNav.astro';
 import BookMeta from '../../components/BookMeta.astro';
+import GasCityOutdatedNotice from '../../components/GasCityOutdatedNotice.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { render } from 'astro:content';
 import { getPublishedPosts } from '../../lib/posts';
@@ -52,6 +53,8 @@ const { prev: prevPost, next: nextPost } = series
         {data.tags.map((tag) => <span>#{tag}</span>)}
       </p>
     </header>
+
+    {seriesData?.series === 'gas-city' && <GasCityOutdatedNotice />}
 
     {data.cover && !bookData && (
       <Cover src={data.cover} alt={data.title} kind="hero" class="post-cover" />
